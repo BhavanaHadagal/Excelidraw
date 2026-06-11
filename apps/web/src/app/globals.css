@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  :root {
+    --toolbar-height: 56px;
+    --sidebar-width: 0px;
+  }
+}
+
+@layer utilities {
+  .canvas-cursor-crosshair {
+    cursor: crosshair;
+  }
+  .canvas-cursor-default {
+    cursor: default;
+  }
+  .canvas-cursor-text {
+    cursor: text;
+  }
+  .canvas-cursor-eraser {
+    cursor: cell;
+  }
+  .canvas-cursor-grab {
+    cursor: grab;
+  }
+  .canvas-cursor-grabbing {
+    cursor: grabbing;
+  }
+}

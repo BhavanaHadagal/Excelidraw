@@ -1,0 +1,19 @@
+# Render Blueprint — deploy the WebSocket + API server
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: excelidraw-server
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm build --filter=@excelidraw/server
+    startCommand: node apps/server/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
