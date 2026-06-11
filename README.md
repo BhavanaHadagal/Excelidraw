@@ -176,9 +176,17 @@ git push -u origin main
 
 ### Step 2 — Deploy the backend (Render)
 
-1. Go to [render.com](https://render.com) → **New** → **Blueprint** (or **Web Service**)
+1. Go to [render.com](https://render.com) → **New** → **Web Service**
 2. Connect your GitHub repo
-3. If using the included `render.yaml`, Render will auto-configure the service
+3. If you created the service manually (not via Blueprint), set these in **Settings**:
+
+| Setting | Value |
+|---|---|
+| **Build Command** | `pnpm install --frozen-lockfile --prod=false && pnpm run build:server` |
+| **Start Command** | `node apps/server/dist/index.js` |
+
+> `render.yaml` only applies when deploying via **Blueprint**. Manual services use the dashboard commands above.
+
 4. Set these **environment variables**:
 
 | Variable | Example |
