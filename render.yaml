@@ -5,7 +5,7 @@ services:
     name: excelidraw-server
     runtime: node
     plan: free
-    buildCommand: pnpm install --frozen-lockfile && pnpm build --filter=@excelidraw/server
+    buildCommand: pnpm install --frozen-lockfile --prod=false && pnpm run build:server
     startCommand: node apps/server/dist/index.js
     healthCheckPath: /health
     envVars:
