@@ -18,6 +18,15 @@ app.use(express.json());
 
 // ─── REST Routes ──────────────────────────────────────────────────────────────
 
+app.get('/', (_req, res) => {
+  res.json({
+    name: 'Excelidraw API',
+    status: 'running',
+    health: '/health',
+    websocket: '/ws',
+  });
+});
+
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', ts: new Date().toISOString() });
 });
